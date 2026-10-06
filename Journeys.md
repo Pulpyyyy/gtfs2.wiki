@@ -78,7 +78,7 @@ If no line of the source can be offered, the flow stops with "No route in this d
 
 ![The Line EXP has no timetable loaded screen, with three other lines offered to bring back](images/journeys-line-not-loaded.png)
 
-A source only holds the timetables of the lines you follow. When the line you picked has none loaded yet, this screen comes first. On a source you just added, it always shows for the first line, since nothing is loaded yet: the wording speaks of lines "removed to save space", which here simply means "not loaded yet".
+A source only holds the timetables of the lines you follow. When the line you picked has none loaded yet, this screen comes first. On a source you just added, it always shows for the first line, since nothing is loaded yet: the screen says the timetable is "not imported yet, or removed to save space".
 
 Title: "Line {route} has no timetable loaded". The text explains that loading means unpacking the network file, which takes a few minutes, and that your other sensors keep working.
 

@@ -169,7 +169,7 @@ You set them right after adding a source, or later: from the source's entry (**C
 
 The screen's fields:
 
-- **Departures feed address**: the trip updates feed (often ending in `trip-updates`). It gives the real delay on your sensors instead of the timetable, and the trips the operator cancels or that skip your stop. This is the feed that switches realtime on for the departures.
+- **Departures feed address**: the trip updates feed (often ending in `trip-updates`). It gives the real delay on your sensors instead of the timetable, and the trips the operator cancels or that skip your stop. The vehicle positions and alerts feeds work without it.
 - **Vehicle positions feed address (optional)**: where the vehicles are, for a map card (often ending in `vehicle-positions`). Leave empty if you do not want it. See [Maps and files](Maps-and-files).
 - **Maximum age of a vehicle position**: minutes after which a vehicle whose position has not been updated leaves the map; some feeds keep publishing the vehicles back at the depot. Default 10, from 0 to 1440; 0 keeps every vehicle.
 - **Service alerts feed address (optional)**: disruption messages from the operator (often ending in `service-alerts`). Leave empty if you do not want it.

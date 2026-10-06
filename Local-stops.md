@@ -125,7 +125,7 @@ The **Configure** button of a local stops entry opens its options. Screen text: 
 | Field | Default | What it does |
 |---|---|---|
 | **Data refresh interval (in minutes)** | 15 | "How often the nearby stops are re-read, in minutes." |
-| **Radius to search for stops (in meters between 50 and 500)** | 200 | "How far around the person or zone to look for stops, in metres." The screen accepts 50 to 5000 |
+| **Radius to search for stops (in meters between 50 and 5000)** | 200 | "How far around the person or zone to look for stops, in metres." |
 | **Checking for departures in future from 'now' (in minutes: between 15 and 120)** | 30 | "How far ahead to look for departures, in minutes." 15 to 120 |
 | **Offset in minutes** | 0 | "Hide departures you could not catch: the walking time to the stop, in minutes." |
 | **Limit #stops to avoid possible performance impact. Increase at your own risk** | 15 | "Above this many stops the sensor gets slow. Raise it at your own risk." |

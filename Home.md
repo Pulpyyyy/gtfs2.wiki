@@ -20,7 +20,7 @@ Everything is set up from the Home Assistant interface. You do not edit `configu
 
 - Download a network's file from its web address, or use a zip you put in the `gtfs2` folder. Providers that ask for an API key are supported.
 - **Only the lines you follow are imported.** A few lines of a national network stay small and fast to set up; more lines can be added at any time.
-- **New timetables are found and installed for you** if you want: a check each night, an update entity with an Install button, or a refresh button. A refresh never breaks what works: the current timetable stays until the new one is built and checked.
+- **New timetables are found and installed for you** if you want: a check each night, an update entity with an Update button, or a refresh button. A refresh never breaks what works: the current timetable stays until the new one is built and checked.
 - **Repairs** tell you when an update failed, when a line you follow disappeared from the new timetable, or when a line no sensor reads still takes disk space.
 - A **Timetable** sensor per source says until when the timetable runs.
 
