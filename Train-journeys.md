@@ -23,7 +23,7 @@ You have two ways in:
 
 ![The line list of an SNCF source, Trains: pick the stations, then the lines at the top](images/train-journeys-route.png)
 
-The choice "Trains: pick the stations, then the lines" appears as soon as one line of the list is a train line of any rail type. Picking one line from the list leads to the station screens only for lines the feed gives the plain rail type; a line filed under one of the other rail types (some feeds use them for regional or high speed trains) goes through the bus screens of [Journeys](Journeys) instead. The stations-first choice covers both kinds.
+The choice "Trains: pick the stations, then the lines" appears as soon as one line of the list is a train line. Every rail type counts as a train: the plain one, and the detailed ones some feeds use (high speed, regional, suburban: Helsinki's commuter trains, Leipzig's S-Bahn). A train line picked alone from the list leads to the station screens below, whichever rail type the feed gives it.
 
 ## The departure station
 
