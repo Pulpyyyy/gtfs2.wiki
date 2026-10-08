@@ -21,8 +21,6 @@ The button opens the repository in the HACS of your Home Assistant. Without it:
 3. Find **GTFS2 for Home Assistant (Pulpyyyy)** in HACS and download it.
 4. Restart Home Assistant.
 
-Releases are pre-releases for now: allow pre-releases for this repository in HACS, or it offers none.
-
 <!-- capture: the HACS custom repositories dialog with the gtfs2 url and the Integration category -->
 
 ## Install by hand
