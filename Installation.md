@@ -12,21 +12,24 @@ Home Assistant installs the Python libraries the integration needs (pygtfs, the 
 
 ## Install with HACS
 
-<!-- todo: HACS works once the fork publishes a release with gtfs2.zip -->
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pulpyyyy&repository=gtfs2&category=integration)
+
+The button opens the repository in the HACS of your Home Assistant. Without it:
 
 1. In HACS, open the three-dot menu and pick **Custom repositories**.
 2. Enter `https://github.com/Pulpyyyy/gtfs2` as the repository and pick **Integration** as the category.
-3. Find **GTFS2 for Home Assistant** in HACS and download it.
+3. Find **GTFS2 for Home Assistant (Pulpyyyy)** in HACS and download it.
 4. Restart Home Assistant.
+
+Releases are pre-releases for now: allow pre-releases for this repository in HACS, or it offers none.
 
 <!-- capture: the HACS custom repositories dialog with the gtfs2 url and the Integration category -->
 
 ## Install by hand
 
-1. Open https://github.com/Pulpyyyy/gtfs2/tree/refactor/architecture (the branch `refactor/architecture`, which holds the current code).
-2. Pick **Code**, then **Download ZIP**, and unpack it on your computer.
-3. Copy the folder `custom_components/gtfs2` into the `custom_components` folder of your Home Assistant configuration, so that you end with `config/custom_components/gtfs2/manifest.json`. Create `custom_components` if it does not exist.
-4. Restart Home Assistant.
+1. Open https://github.com/Pulpyyyy/gtfs2/releases and download `gtfs2.zip` from the latest release.
+2. Unpack it into a folder `custom_components/gtfs2` of your Home Assistant configuration, so that you end with `config/custom_components/gtfs2/manifest.json`. Create `custom_components` if it does not exist.
+3. Restart Home Assistant.
 
 To update by hand, replace the `gtfs2` folder with the new one and restart.
 
@@ -97,3 +100,13 @@ The setup screens, the repairs and the notifications are translated into English
 ## Updating from an earlier version
 
 Entries made by earlier versions keep working. At each start, every source found in the `gtfs2` folder or named by an existing sensor gets its own data source entry, if it has none yet. The address, the API key and the realtime feeds that the older sensors carried move to that entry. A source made from a zip in the folder gets the `file://` address of that zip.
+
+### Coming from vingerha/gtfs2
+
+This integration and [vingerha/gtfs2](https://github.com/vingerha/gtfs2) install into the same folder, `custom_components/gtfs2`, so only one of them can be installed. This one takes over the existing entries and sensors as described above: nothing to set up again.
+
+1. In HACS, remove vingerha/gtfs2 (**Remove**). Your entries in **Devices & services** stay.
+2. Install this one, [with HACS](#install-with-hacs) or [by hand](#install-by-hand).
+3. Restart Home Assistant.
+
+The migration is one way: going back to vingerha/gtfs2 afterwards is not supported.
