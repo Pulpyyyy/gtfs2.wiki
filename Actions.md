@@ -94,7 +94,7 @@ data:
 
 ## update_gtfs_local_stops
 
-Reloads every local stops entry that follows a person or zone, so its stops are looked for again around the current position (see [Local stops](Local-stops)). Useful in an automation that runs when a person arrives somewhere.
+Reloads every local stops entry that follows a person or zone, so its stops are looked for again around the current position at once (see [Local stops](Local-stops)). The sensors follow a person who moves by themselves, so an automation calling it on each move is no longer needed.
 
 | Field | Type | Required | Default | What it does |
 |---|---|---|---|---|

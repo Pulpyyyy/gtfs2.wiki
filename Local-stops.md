@@ -88,13 +88,28 @@ The [GTFS2 Live Card](https://github.com/Pulpyyyy/gtfs2-live-card) and the other
 
 ## When the sensors are made and updated
 
-**Which stops get a sensor.** When the entry is set up (at creation, at each Home Assistant start, and on each reload), the integration looks around the current position of the person or zone. Every stop within the radius that a trip calls at gets a sensor, even if no departure falls in the time range at that moment. If the person has no position at that moment, no stop is found and no sensor is made.
+**Which stops get a sensor.** Every stop within the radius that a trip calls at gets a sensor, even if no departure falls in the time range at that moment. Where the radius holds more stops than the **stop limit** (15 by default), only the nearest ones are kept. The integration looks around the current position of the person or zone when the entry is set up (at creation, at each Home Assistant start, on each reload), and again at every reading of the stops.
 
 **The departures.** The stops around the current position are read again every **refresh interval** (15 minutes by default), and at once when the source's database changes. Between two readings, departures that have gone are taken out every minute.
 
-**When the person moves.** The departures are read around the person's new position at each refresh, but the set of sensors does not change: a sensor exists only for the stops found when the entry was set up. A stop left behind shows an empty list. A stop near the new position has no sensor until the entry is set up again. To make the sensors of the new stops, reload the entry, either from its menu on the integration page (**Reload**) or with the action below. Changing the options does not make new sensors either: reload after changing the radius.
+**When the person moves.** The sensors follow, with no reload and no automation:
 
-**The update_gtfs_local_stops action** (shown as "Update GTFS local stops") reloads every local stops entry that follows one person or zone, whatever its source. Its one field, **Entity that is connected to local stops** (`entity_id`), is the person or zone.
+- A stop that comes within the radius gets its sensor at the next reading.
+- A stop no longer around loses its sensor once two readings in a row have missed it. One reading is not enough on purpose: a phone sometimes reports a position a few hundred metres away for a minute or two, and a single reading taken there would remove every sensor. Until then the sensor of a stop left behind shows an empty list.
+- A removed sensor is not lost: when the person comes back to the stop, Home Assistant gives the sensor its entity id, name, icon and area back.
+- Nothing is removed while the position is unknown.
+
+**A reading as soon as the person has moved.** Waiting for the refresh interval would leave a person off a bus up to 15 minutes without the stops around them. So the stops are also read when the person has stayed more than half the radius away from where they were last read, for 2 minutes:
+
+- on foot, the sensors follow within a few minutes;
+- in a bus, a car or on a bicycle (faster than 7 km/h), nothing is read: the stops file past and none can be boarded. The reading comes once the person walks or stands, one wait later (about 4 minutes after getting off);
+- a position reported away and back within the 2 minutes reads nothing;
+- a position too vague (its accuracy worse than half the radius) is ignored;
+- a zone does not move, and is read at the refresh interval only.
+
+The speed is the straight-line distance between two positions the person's device reported, over the time between them. The three figures (7 km/h, 2 minutes, two readings) are options, see below.
+
+**The update_gtfs_local_stops action** (shown as "Update GTFS local stops") reloads every local stops entry that follows one person or zone, whatever its source, for a reading at once. Its one field, **Entity that is connected to local stops** (`entity_id`), is the person or zone. Since the sensors follow the person by themselves, an automation calling it on each move is no longer needed.
 
 ```yaml
 action: gtfs2.update_gtfs_local_stops
@@ -102,21 +117,7 @@ data:
   entity_id: person.alice
 ```
 
-An automation can call it when the person arrives somewhere:
-
-```yaml
-alias: Local stops follow Alice
-triggers:
-  - trigger: state
-    entity_id: person.alice
-    to: null
-actions:
-  - action: gtfs2.update_gtfs_local_stops
-    data:
-      entity_id: person.alice
-```
-
-Each reload reads the stops again, so do not call it on every position update. See [Actions](Actions).
+See [Actions](Actions).
 
 ## Options
 
@@ -128,19 +129,27 @@ The **Configure** button of a local stops entry opens its options. Screen text: 
 | **Radius to search for stops (in meters between 50 and 5000)** | 200 | "How far around the person or zone to look for stops, in metres." |
 | **Checking for departures in future from 'now' (in minutes: between 15 and 120)** | 30 | "How far ahead to look for departures, in minutes." 15 to 120 |
 | **Offset in minutes** | 0 | "Hide departures you could not catch: the walking time to the stop, in minutes." |
-| **Limit #stops to avoid possible performance impact. Increase at your own risk** | 15 | "Above this many stops the sensor gets slow. Raise it at your own risk." |
+| **Keep at most this many stops, the nearest** | 15 | "Where the radius holds more stops than this, only the nearest ones get a sensor and are read. Each stop more is a sensor more, and a longer reading." |
 
-The new settings apply at once to the departures. The set of sensors changes only on the next reload (see above).
+A folded section, **Following the person**, holds three more:
+
+| Field | Default | What it does |
+|---|---|---|
+| **Follow moves up to this speed (km/h)** | 7 | "The stops are read again as soon as the person has moved, as long as they go no faster than this: a walk, not a ride, where the stops file past. 0 to read them at the refresh interval only." 0 to 50 |
+| **Minutes away before the stops are read again** | 2 | "How long the person has to stay more than half the radius from where the stops were last read before they are read again. Long enough to ride out a phone jumping away and back." 1 to 30 |
+| **Readings a stop may miss before its sensor is removed** | 2 | "A stop no longer around loses its sensor once this many readings in a row have missed it. 2 rides out a phone jumping away and back; 1 removes it at the first." 1 to 10 |
+
+The new settings apply from the next reading, with no reload.
 
 The radius is a square, not a circle: the stops are looked for up to the radius north and south of the person or zone, and over a slightly shorter distance east and west away from the equator (about 135 m for 200 m at the latitude of Orléans).
 
-![The options of a local stops entry](images/local-stops-options.png)
+<!-- capture: the options of a local stops entry, the Following the person section unfolded -->
 
 ## The stop limit
 
-When you save the options, the integration counts the stops within the new radius around the current position. If there are more than the **Limit #stops** you entered on the same screen, nothing is saved and the screen closes with: "Detected a high number of stops for this radius, possibly impacting system performance. You can change the limit at your own risk before changing the radius"
+A large radius in a city centre holds many stops, and each one is a sensor more and a longer reading. The limit bounds both: at every reading, where the radius holds more stops than the limit, only the nearest ones get a sensor and have their departures read.
 
-To go on, open **Configure** again and either lower the radius, or raise the limit together with the radius. The limit is checked only when you save the options: an entry just created uses the default radius without this check, and a person who moves into a busy area keeps all the stops found there on the next reload.
+Before version 0.6.4 the limit was checked only when the options were saved, which then refused a radius holding more stops than the limit; a person who moved into a busy area kept all the stops found there. Nothing is refused any more.
 
 ## Realtime
 
@@ -157,7 +166,7 @@ Vehicle positions and service alerts are not read for local stops. When the depa
 ## Things to know
 
 - One sensor per stop, not per line: every line calling at the stop is in its list.
-- The sensors are fixed at setup. A moving person needs a reload to get the sensors of new stops.
-- A large radius in a city centre makes many sensors and slows each reading.
+- The sensors follow the person: made when a stop comes around, removed once it is left behind.
+- A large radius in a city centre makes a longer reading; the stop limit keeps the nearest stops.
 - While the source is being unpacked, the entry waits and Home Assistant retries it; the sensors appear once the source is ready.
 - If the source is removed, the sensors have nothing to read and show no departures.
